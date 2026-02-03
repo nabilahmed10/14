@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentine's Plan</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background-color: #fce4ec;
+            font-family: 'Segoe UI', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .card {
+            background: white;
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(255, 77, 109, 0.2);
+            text-align: center;
+            max-width: 450px;
+            width: 90%;
+            transition: 0.5s;
+        }
+
+        h1 { color: #d81b60; font-size: 1.8rem; margin-bottom: 20px; }
+        .gif { width: 160px; border-radius: 15px; margin-bottom: 20px; }
+
+        /* Buttons */
+        .btn-group { display: flex; justify-content: center; gap: 15px; margin-top: 20px; }
+        button, .submit-btn {
+            padding: 12px 25px;
+            font-size: 1rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        #yesBtn, .submit-btn { background-color: #ff4d6d; color: white; }
+        #noBtn { background-color: #adb5bd; color: white; position: relative; }
+        .next-btn { background-color: #3498db; color: white; margin-top: 20px; }
+
+        /* Form Styling */
+        .planner-form { text-align: left; display: none; }
+        .planner-form label { display: block; margin-top: 15px; color: #d81b60; font-weight: bold; }
+        .planner-form input, .planner-form select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+    <div class="card" id="mainCard">
+        <div id="stage1">
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExbm5pZms0bm9uamR6Z3R6Z3R6Z3R6Z3R6Z3R6Z3R6Z3R6Z3R6Z3R6JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/K9Wn0Xp8xRovDkh31O/giphy.gif" class="gif">
+            <h1>Will you be my Valentine?</h1>
+            <div class="btn-group">
+                <button id="yesBtn">Yes!</button>
+                <button id="noBtn">No</button>
+            </div>
+        </div>
+
+        <div id="stage2" class="hidden">
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExbm5pZms0bm9uamR6Z3R6Z3R6Z3R6Z3R6Z3R6Z3R6Z3R6Z3R6Z3R6JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/lTQF0ODLLJHzaOBCfy/giphy.gif" class="gif">
+            <h1 style="font-size: 2.5rem;">Great choice! ❤️</h1>
+            <button class="next-btn" id="goPlanner">Let's plan our date →</button>
+        </div>
+
+        <div id="stage3" class="planner-form">
+            <h1>Date Details</h1>
+            <label>Where should we go?</label>
+            <select id="place">
+                <option>Dinner & Drinks</option>
+                <option>Movie Night</option>
+                <option>A Cozy Cafe</option>
+                <option>Long Walk & Ice Cream</option>
+                <option>Surprise Me!</option>
+            </select>
+
+            <label>Pick a Date:</label>
+            <input type="date" id="date">
+
+            <label>What Time?</label>
+            <input type="time" id="time">
+
+            <button class="submit-btn" style="width: 100%; margin-top: 25px;" onclick="finish()">Confirm Date</button>
+        </div>
+
+        <div id="stage4" class="hidden">
+            <h1>It's a date! 🥂</h1>
+            <p id="finalSummary" style="color: #666;"></p>
+            <p style="font-size: 2rem; margin-top: 10px;">See you then!</p>
+        </div>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const goPlanner = document.getElementById('goPlanner');
+
+        // Stages
+        const s1 = document.getElementById('stage1');
+        const s2 = document.getElementById('stage2');
+        const s3 = document.getElementById('stage3');
+        const s4 = document.getElementById('stage4');
+
+        // No button run away
+        noBtn.addEventListener('mouseover', () => {
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+        });
+
+        // Yes button click
+        yesBtn.addEventListener('click', () => {
+            s1.classList.add('hidden');
+            s2.classList.remove('hidden');
+        });
+
+        // Go to planner
+        goPlanner.addEventListener('click', () => {
+            s2.classList.add('hidden');
+            s3.style.display = 'block';
+        });
+
+        // Final confirmation
+        function finish() {
+            const place = document.getElementById('place').value;
+            const date = document.getElementById('date').value;
+            const time = document.getElementById('time').value;
+
+            if(!date || !time) {
+                alert("Please pick a date and time!");
+                return;
+            }
+
+            s3.style.display = 'none';
+            s4.classList.remove('hidden');
+            document.getElementById('finalSummary').innerText = `We are going to ${place} on ${date} at ${time}.`;
+        }
+    </script>
+</body>
+</html>
